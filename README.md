@@ -76,6 +76,21 @@ failing to complete a course of physiotherapy is roughly 10 percent. If you
 reuse this number in a deck or a pitch, use the wording on this page, not the
 stronger version.
 
+## Deployment
+
+Hosted on Vercel and connected to this repository, so deploys are automatic.
+
+- **Push to `main`** builds and promotes to production.
+- **Push any other branch, or open a pull request,** builds a preview
+  deployment and comments the URL on the PR.
+
+There is no need to run `vercel` by hand. If you ever do want a one off deploy
+from your machine, `vercel` gives a preview and `vercel --prod` goes live.
+
+The page currently sets `robots: noindex, nofollow` in `src/app/layout.tsx`.
+That is deliberate while Formi is pre-launch. Flip both to `true` on the day
+you actually want to be found.
+
 ## Before launch
 
 - Replace the stock photography with licensed Indian clinical imagery. See
