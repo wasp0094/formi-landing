@@ -55,7 +55,12 @@ export function StatGap() {
     <section className="gutter py-24 sm:py-32 lg:py-40">
       <div className="shell grid gap-10 lg:grid-cols-12 lg:gap-16">
         <Reveal className="lg:col-span-5">
-          <p className="font-display text-[clamp(5rem,3rem+9vw,11rem)] font-black leading-[0.82] tracking-[-0.04em] text-accent">
+          {/* Hidden from assistive tech because the heading below carries the
+              same figure in a form that reads as a complete sentence. */}
+          <p
+            aria-hidden="true"
+            className="font-display text-[clamp(5rem,3rem+9vw,11rem)] font-black leading-[0.82] tracking-[-0.04em] text-accent"
+          >
             <span className="block text-[0.28em] font-bold tracking-[-0.01em] text-ink-faint">
               Up to
             </span>
@@ -66,6 +71,9 @@ export function StatGap() {
         <div className="lg:col-span-7 lg:pt-10">
           <Reveal index={1}>
             <h2 className="text-statement font-bold">
+              {/* Restores the subject of the sentence for anyone navigating by
+                  heading, where the large figure alongside is not read. */}
+              <span className="sr-only">Up to 65 percent </span>
               of physiotherapy patients never follow the home programme the way
               it was prescribed.
             </h2>
