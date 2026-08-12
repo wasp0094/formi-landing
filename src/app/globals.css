@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Formi design tokens
+
+   Single locked accent, single radius system, single page theme.
+   Warm paper ground carried over from the product UI so the marketing site
+   and the app read as the same brand. No pure black, no pure white.
+   ========================================================================== */
+
+@theme {
+  /* Colour ---------------------------------------------------------------- */
+  --color-paper: #f7f5ef;
+  --color-surface: #fffdf9;
+  --color-ink: #141413;
+  --color-ink-soft: #5f5e5a;
+  /* Darkened from #8b8983, which only reached 3.2:1 on paper and failed AA. */
+  --color-ink-faint: #6e6c67;
+  --color-line: #e4e1d8;
+  --color-line-strong: #d3cfc2;
+  --color-accent: #146a76;
+  --color-accent-deep: #0f545e;
+  --color-accent-tint: #e4f0f1;
+
+  /* Type ------------------------------------------------------------------ */
+  --font-display: var(--font-satoshi), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-general-sans), ui-sans-serif, system-ui, sans-serif;
+
+  /* Radius: pill for interactive, 20px large media, 12px small cells ------- */
+  --radius-cell: 12px;
+  --radius-media: 20px;
+
+  /* Motion ---------------------------------------------------------------- */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-surface);
+  }
+
+  /* Visible keyboard focus on every interactive element. */
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+@layer utilities {
+  /* Display scale. Planned alongside the hero image, not applied blindly. */
+  /* Capped so the longest headline sentence holds one line in the hero's
+     type column. Raising this re-wraps the hero to three lines. */
+  .text-display {
+    font-size: clamp(2.5rem, 1.35rem + 4.6vw, 5.9rem);
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+  }
+
+  .text-section {
+    font-size: clamp(2rem, 1.3rem + 2.6vw, 3.5rem);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+  }
+
+  .text-statement {
+    font-size: clamp(1.75rem, 1.1rem + 2.2vw, 2.75rem);
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+  }
+
+  .measure {
+    max-width: 62ch;
+  }
+
+  /* Page gutter, shared by every section so nothing drifts out of alignment. */
+  .gutter {
+    padding-inline: clamp(1.25rem, 5vw, 4.5rem);
+  }
+
+  .shell {
+    max-width: 1440px;
+    margin-inline: auto;
+  }
+}
+
+/* Anything above a resting state collapses when the user asks for less motion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
