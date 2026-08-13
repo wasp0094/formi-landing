@@ -11,21 +11,33 @@ verbatim so the mark and wordmark stay exact; do not edit it by hand.
 
 | Variant | Use |
 | --- | --- |
-| `lockup` | Badge plus wordmark. Nav and footer. |
-| `badge` | Rounded teal tile with the mark. Tight spaces, app icons. |
-| `mark` | Strokes alone, inherits `currentColor`. |
+| `lockup` | Mark plus wordmark. Nav and footer. |
+| `mark` | The strokes alone. |
 
-`src/app/icon.svg` is the badge, served automatically by Next as the favicon.
+Both inherit `currentColor`, so no brand colour is hard coded in the component.
+Callers set `text-accent` on light grounds and `text-paper` on dark ones, which
+keeps the single accent lock intact.
 
-Two notes on how the supplied artwork was adapted:
+`src/app/icon.svg` is the bare mark in brand teal, served automatically by Next
+as the favicon.
 
+Three notes on how the supplied artwork was adapted:
+
+- **The rounded tile was dropped.** The site uses the mark on its own in teal,
+  directly on the page, rather than the boxed badge.
 - **The tagline was dropped.** The supplied lockup reads "Your recovery,
   continued.", which is the patient facing line from the mobile app. This site
   sells to physiotherapists and leads on "Your practice. Under control.", so
-  the lockup here is badge plus wordmark only.
-- **The wordmark was recentred.** In the source it sits high, because the
-  tagline sits beneath it. Without the tagline it is shifted down 8.35 units so
-  it centres against the badge.
+  the lockup here is mark plus wordmark only.
+- **The spacing was recomputed.** Removing the tile changes the composition, so
+  the geometry is derived in the script rather than eyeballed: the mark's ink
+  bounds account for half the stroke width on each side, the wordmark is
+  recentred against the mark, and the gap is set against the mark's ink instead
+  of the old tile edge.
+
+On the dark mobile menu the mark flips to paper. Brand teal reaches only 3.4:1
+against the ink background, which clears the 3:1 floor for graphics but reads
+muddy, so paper is used there instead.
 
 The accent colour throughout the site is `#187382`, taken directly from the
 badge fill rather than derived, so the site and the identity match exactly.

@@ -30,7 +30,7 @@ export function Footer() {
       <div className="shell">
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <Logo className="h-9 w-auto" />
+            <Logo className="h-8 w-auto text-accent" />
             <p className="mt-5 max-w-[34ch] text-[0.9375rem] text-ink-soft">
               Practice management for physiotherapists, and a guided recovery
               app for their patients. Currently in private early access in

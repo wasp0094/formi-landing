@@ -23,7 +23,7 @@ export function Nav() {
         aria-label="Main"
       >
         <a href="#top" className="flex items-center" aria-label="Formi home">
-          <Logo className="h-8 w-auto" />
+          <Logo className="h-7 w-auto text-accent" />
         </a>
 
         <ul className="hidden items-center gap-9 lg:flex">
@@ -68,9 +68,9 @@ export function Nav() {
             transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
           >
             <div className="gutter flex h-[72px] items-center justify-between">
-              {/* Wordmark flips to paper on the dark sheet; the badge keeps
-                  its brand teal so the identity stays consistent. */}
-              <Logo className="h-8 w-auto" wordmarkClassName="text-paper" />
+              {/* Teal reaches only 3.4:1 on the ink sheet, so the mark flips to
+                  paper here rather than sitting muddy against the background. */}
+              <Logo className="h-7 w-auto text-paper" />
               <button
                 type="button"
                 onClick={() => setOpen(false)}
