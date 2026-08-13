@@ -32,7 +32,7 @@ src/
     fonts/           self hosted woff2
   components/
     Nav.tsx  Footer.tsx
-    ui/              Button, Reveal, Wordmark
+    ui/              Button, Reveal, Logo (generated, see ATTRIBUTION.md)
     sections/        one file per page section
 public/images/       photography, committed rather than hotlinked
 ```
@@ -47,7 +47,8 @@ The page was built against two design skills, both vendored into
 
 The rules that most shape the code:
 
-- **One accent.** `--color-accent` is the only non neutral colour on the page.
+- **One accent.** `--color-accent` is the only non neutral colour on the page,
+  and it is `#187382`, lifted straight from the brandmark rather than derived.
 - **One radius system.** Pill for anything interactive, 20px for large media,
   12px for small cells.
 - **One theme.** The page is light throughout. The single deliberate switch is

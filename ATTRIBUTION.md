@@ -1,5 +1,35 @@
 # Asset attribution
 
+## Brand identity
+
+Formi's own artwork, supplied as SVG. Not third party, no licence question.
+
+`src/components/ui/Logo.tsx` is **generated**, not hand written. Run
+`node scripts/genlogo.mjs` to rebuild it from the source SVGs, which live
+outside this repo in `OneDrive/Documents/formi`. The path data is copied
+verbatim so the mark and wordmark stay exact; do not edit it by hand.
+
+| Variant | Use |
+| --- | --- |
+| `lockup` | Badge plus wordmark. Nav and footer. |
+| `badge` | Rounded teal tile with the mark. Tight spaces, app icons. |
+| `mark` | Strokes alone, inherits `currentColor`. |
+
+`src/app/icon.svg` is the badge, served automatically by Next as the favicon.
+
+Two notes on how the supplied artwork was adapted:
+
+- **The tagline was dropped.** The supplied lockup reads "Your recovery,
+  continued.", which is the patient facing line from the mobile app. This site
+  sells to physiotherapists and leads on "Your practice. Under control.", so
+  the lockup here is badge plus wordmark only.
+- **The wordmark was recentred.** In the source it sits high, because the
+  tagline sits beneath it. Without the tagline it is shifted down 8.35 units so
+  it centres against the badge.
+
+The accent colour throughout the site is `#187382`, taken directly from the
+badge fill rather than derived, so the site and the identity match exactly.
+
 ## Photography
 
 All four photographs are from Unsplash, used under the

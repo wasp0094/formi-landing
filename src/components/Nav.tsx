@@ -4,7 +4,7 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { List, X } from "@phosphor-icons/react";
 import { Button } from "./ui/Button";
-import { Wordmark } from "./ui/Wordmark";
+import { Logo } from "./ui/Logo";
 
 const links = [
   { label: "Product", href: "#product" },
@@ -22,8 +22,8 @@ export function Nav() {
         className="shell gutter flex h-[72px] items-center justify-between"
         aria-label="Main"
       >
-        <a href="#top" className="flex items-center gap-2.5" aria-label="Formi home">
-          <Wordmark />
+        <a href="#top" className="flex items-center" aria-label="Formi home">
+          <Logo className="h-8 w-auto" />
         </a>
 
         <ul className="hidden items-center gap-9 lg:flex">
@@ -68,7 +68,9 @@ export function Nav() {
             transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
           >
             <div className="gutter flex h-[72px] items-center justify-between">
-              <Wordmark tone="light" />
+              {/* Wordmark flips to paper on the dark sheet; the badge keeps
+                  its brand teal so the identity stays consistent. */}
+              <Logo className="h-8 w-auto" wordmarkClassName="text-paper" />
               <button
                 type="button"
                 onClick={() => setOpen(false)}

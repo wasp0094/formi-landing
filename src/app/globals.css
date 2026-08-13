@@ -18,9 +18,11 @@
   --color-ink-faint: #6e6c67;
   --color-line: #e4e1d8;
   --color-line-strong: #d3cfc2;
-  --color-accent: #146a76;
-  --color-accent-deep: #0f545e;
-  --color-accent-tint: #e4f0f1;
+  /* Taken from the brandmark artwork, not derived. The badge fill is #187382
+     and the wordmark is #187381, so the accent matches the identity exactly. */
+  --color-accent: #187382;
+  --color-accent-deep: #115a66;
+  --color-accent-tint: #e3f0f2;
 
   /* Type ------------------------------------------------------------------ */
   --font-display: var(--font-satoshi), ui-sans-serif, system-ui, sans-serif;
