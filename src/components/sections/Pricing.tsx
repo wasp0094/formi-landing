@@ -1,6 +1,6 @@
 import { Check } from "@phosphor-icons/react/dist/ssr";
 import { Reveal } from "../ui/Reveal";
-import { Button } from "../ui/Button";
+import { BookDemo } from "../ui/BookDemo";
 
 const included = [
   "Free to join and free to build programmes",
@@ -50,9 +50,7 @@ export function Pricing() {
           </Reveal>
 
           <Reveal index={2}>
-            <Button href="#demo" size="lg" className="mt-10">
-              Book a demo call
-            </Button>
+            <BookDemo size="lg" className="mt-10" />
           </Reveal>
         </div>
 

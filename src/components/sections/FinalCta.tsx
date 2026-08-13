@@ -1,6 +1,6 @@
 import { ShieldCheck, DeviceMobile, MapPin } from "@phosphor-icons/react/dist/ssr";
 import { Reveal } from "../ui/Reveal";
-import { Button } from "../ui/Button";
+import { BookDemo } from "../ui/BookDemo";
 
 const assurances = [
   { icon: ShieldCheck, label: "Built to India's DPDP Act" },
@@ -28,16 +28,11 @@ export function FinalCta() {
         </Reveal>
 
         <Reveal index={1}>
-          <div className="mt-10 flex flex-wrap items-center gap-3">
-            <Button href="mailto:hello@formi.co" variant="onDark" size="lg">
-              Book a demo call
-            </Button>
-            <a
-              href="mailto:hello@formi.co"
-              className="inline-flex h-[52px] items-center px-2 text-base text-paper/70 underline decoration-paper/30 underline-offset-4 transition-colors hover:text-paper"
-            >
-              hello@formi.co
-            </a>
+          <div className="mt-10 flex flex-wrap items-center gap-4">
+            <BookDemo variant="onDark" size="lg" />
+            <p className="text-[0.9375rem] text-paper/60">
+              Thirty minutes, no obligation.
+            </p>
           </div>
         </Reveal>
 

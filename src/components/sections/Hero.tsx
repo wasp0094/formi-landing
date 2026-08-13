@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { motion } from "motion/react";
 import { Button } from "../ui/Button";
+import { BookDemo } from "../ui/BookDemo";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -55,9 +56,7 @@ export function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, ease: EASE, delay: 0.44 }}
           >
-            <Button href="#demo" size="lg">
-              Book a demo call
-            </Button>
+            <BookDemo size="lg" />
             <Button href="#product" variant="secondary" size="lg">
               See what it does
             </Button>

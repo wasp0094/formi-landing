@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { List, X } from "@phosphor-icons/react";
-import { Button } from "./ui/Button";
+import { BookDemo } from "./ui/BookDemo";
 import { Logo } from "./ui/Logo";
 
 const links = [
@@ -44,7 +44,7 @@ export function Nav() {
               inline-flex, and Tailwind emits it after hidden, so the utility on
               the button itself would lose the cascade and never hide. */}
           <span className="hidden sm:block">
-            <Button href="#demo">Book a demo call</Button>
+            <BookDemo />
           </span>
           <button
             type="button"
@@ -96,15 +96,12 @@ export function Nav() {
             </ul>
 
             <div className="gutter mt-10">
-              <Button
-                href="#demo"
+              <BookDemo
                 variant="onDark"
                 size="lg"
                 className="w-full"
                 onClick={() => setOpen(false)}
-              >
-                Book a demo call
-              </Button>
+              />
             </div>
           </motion.div>
         )}

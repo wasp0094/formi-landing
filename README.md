@@ -77,6 +77,13 @@ failing to complete a course of physiotherapy is roughly 10 percent. If you
 reuse this number in a deck or a pitch, use the wording on this page, not the
 stronger version.
 
+## Conversion
+
+Every "Book a demo call" control renders `components/ui/BookDemo`, which reads
+its destination from `BOOKING_URL` in `src/lib/site.ts`. Change the scheduler
+there and every instance follows. Booking opens in a new tab so the reader does
+not lose the page.
+
 ## Deployment
 
 Hosted on Vercel and connected to this repository, so deploys are automatic.
@@ -96,6 +103,7 @@ you actually want to be found.
 
 - Replace the stock photography with licensed Indian clinical imagery. See
   `ATTRIBUTION.md`.
-- Wire the demo call CTA to a real booking flow. It currently opens a mail
-  client at `hello@formi.co`.
+- Add a real contact address. The site deliberately has none: the only address
+  it carried was not a working mailbox, and booking a call is currently the
+  single route in.
 - Point the domain and set a real Open Graph image.
