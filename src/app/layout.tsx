@@ -26,7 +26,10 @@ const generalSans = localFont({
   preload: true,
 });
 
-const siteUrl = "https://formi.co";
+// Must match where the site is actually served. Next resolves the share image
+// against this, so pointing it at a domain we do not own would hand social
+// scrapers a URL that 404s.
+const siteUrl = "https://tryformi.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -55,9 +58,10 @@ export const metadata: Metadata = {
     description:
       "Practice management for physiotherapists, and a guided recovery app for their patients.",
   },
-  // Pre-launch. The page still carries stock photography and a mailto CTA in
-  // place of a real booking flow, so it should not be indexed yet. Flip both
-  // to true when Formi actually launches.
+  // Pre-launch, and still on stock photography, so it should not be indexed
+  // yet. Flip both to true when Formi actually launches. This does not affect
+  // link previews: social scrapers read the Open Graph tags directly and do
+  // not honour robots directives.
   robots: { index: false, follow: false },
 };
 
